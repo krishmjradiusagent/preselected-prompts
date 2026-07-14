@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEL Instructions — Pre-select Templates · Clickable Prototype v1</title>
+<style>
+  :root{
+    --radius-bg:#FAFAFA; --radius-surface:#FFFFFF; --radius-border:#E4E4E7;
+    --radius-text:#09090B; --radius-muted:#71717A; --radius-accent:#18181B;
+    --radius-primary:#2563EB; --radius-danger:#DC2626; --radius-success:#16A34A;
+    --warn:#B45309; --warn-bg:#FFFBEB; --warn-border:#FDE68A;
+    --danger-bg:#FEF2F2; --danger-border:#FECACA;
+    --success-bg:#F0FDF4; --success-border:#BBF7D0;
+    --token-bg:#EFF6FF; --token-border:#BFDBFE;
+    --sp1:4px; --sp2:8px; --sp3:12px; --sp4:16px; --sp5:24px;
+    --r-sm:4px; --r-md:6px; --r-lg:8px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--radius-bg); color:var(--radius-text); font-size:13px; line-height:1.45; padding:var(--sp5);}
+  .wrap{max-width:760px; margin:0 auto;}
+  .meta{font-size:11px; color:var(--radius-muted); margin-bottom:var(--sp4);}
+  .card{background:var(--radius-surface); border:1px solid var(--radius-border); border-radius:var(--r-lg); padding:var(--sp4);}
+  .ghost{background:#F4F4F5; border:1px dashed var(--radius-border); border-radius:var(--r-md); color:var(--radius-muted); font-size:11px; display:flex; align-items:center; padding:0 var(--sp3); margin-bottom:var(--sp3); height:32px;}
+  .sec-title{font-size:14px; font-weight:600;}
+  .sec-sub{font-size:12px; color:var(--radius-muted); margin:2px 0 var(--sp3);}
+
+  .chips{display:flex; flex-wrap:wrap; gap:var(--sp2); margin-bottom:var(--sp2);}
+  .chipwrap{position:relative; display:inline-block;}
+  .chip{display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 var(--sp3); border:1px solid var(--radius-border); border-radius:999px; background:var(--radius-surface); font-size:12px; cursor:pointer; white-space:nowrap; user-select:none;}
+  .chip .spark{font-size:11px; color:var(--radius-muted);}
+  .chip:hover{border-color:var(--radius-muted);}
+  .chip.active{border-color:var(--radius-primary); color:var(--radius-primary); background:var(--token-bg);}
+  .chip.active .spark{color:var(--radius-primary);}
+  .chips.passive .chip:not(.active){opacity:.55;}
+  .tip{position:absolute; top:34px; left:0; z-index:5; width:300px; background:var(--radius-accent); color:#FAFAFA; border-radius:var(--r-md); padding:var(--sp2) var(--sp3); font-size:12px; line-height:1.5; display:none; pointer-events:none;}
+  .chipwrap:hover .tip{display:block;}
+  .tip .tk{background:rgba(255,255,255,.14); border-radius:3px; padding:0 3px;}
+  .tip .tm{display:block; margin-top:4px; font-size:11px; color:#A1A1AA;}
+
+  #editor{border:1px solid var(--radius-border); border-radius:var(--r-md); background:var(--radius-surface); min-height:96px; padding:var(--sp3); font-size:13px; outline:none;}
+  #editor:empty::before{content:attr(data-ph); color:var(--radius-muted);}
+  #editor.overlimit{border-color:var(--radius-danger);}
+  #editor:focus{border-color:var(--radius-muted);}
+  .tok{background:var(--token-bg); border:1px solid var(--token-border); border-radius:var(--r-sm); padding:0 4px; color:var(--radius-primary); font-weight:500; cursor:pointer;}
+  .tok.editing{background:var(--radius-surface); border-color:var(--radius-primary);}
+  .tok input{border:none; outline:none; font:inherit; color:var(--radius-text); min-width:60px;}
+
+  .helper{display:flex; justify-content:space-between; align-items:center; margin-top:var(--sp1); min-height:18px;}
+  .helper .left{font-size:11px; color:var(--radius-muted);}
+  .helper .left b{color:var(--radius-primary); font-weight:600;}
+  #count{font-size:11px; color:var(--radius-muted);}
+  #count.warn{color:var(--warn); font-weight:600;}
+  #count.over{color:var(--radius-danger); font-weight:600;}
+
+  .banner{display:none; align-items:center; gap:var(--sp2); border-radius:var(--r-md); padding:var(--sp2) var(--sp3); font-size:12px; margin-top:var(--sp2);}
+  .banner.show{display:flex;}
+  .banner.warn{background:var(--warn-bg); border:1px solid var(--warn-border); color:var(--warn);}
+  .banner.danger{background:var(--danger-bg); border:1px solid var(--danger-border); color:var(--radius-danger);}
+  .banner.success{background:var(--success-bg); border:1px solid var(--success-border); color:var(--radius-success);}
+  .b-act{margin-left:auto; display:flex; gap:var(--sp2); flex-shrink:0;}
+  .btn{height:24px; padding:0 var(--sp2); border-radius:var(--r-sm); border:1px solid var(--radius-border); background:var(--radius-surface); font-size:11px; font-weight:500; cursor:pointer; color:var(--radius-text);}
+  .btn.primary{background:var(--radius-primary); border-color:var(--radius-primary); color:#fff;}
+  .btn.ghost-b{border:none; background:none; color:var(--radius-muted);}
+
+  .footer{display:flex; justify-content:flex-end; gap:var(--sp2); margin-top:var(--sp4); padding-top:var(--sp3); border-top:1px solid var(--radius-border);}
+  #saveBtn{height:32px; padding:0 var(--sp4); border-radius:var(--r-md); border:none; background:var(--radius-primary); color:#fff; font-size:13px; font-weight:500; cursor:pointer;}
+  #saveBtn:disabled{opacity:.45; cursor:not-allowed;}
+  #resetBtn{height:32px; padding:0 var(--sp3); border-radius:var(--r-md); border:1px solid var(--radius-border); background:var(--radius-surface); font-size:12px; cursor:pointer; color:var(--radius-muted);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="meta"><strong>Clickable prototype v2</strong> — chips = instruction categories, they <strong>stack</strong> (pick several, each appends) · hover for preview · click blue blanks to fill (Enter commits, Tab next) · type freely · try Save with blanks or 240+ chars. Reset restarts.</div>
+
+  <div class="card">
+    <div class="ghost">Assign to · Select Client · Client Type · Status · Source (unchanged form chrome)</div>
+    <div class="ghost">Set milestones · Set reminder · Tags (unchanged)</div>
+
+    <div class="sec-title">AI Prospecting Instructions</div>
+    <div class="sec-sub">Custom instructions help MEL understand your script trainings, communication style, and workflows</div>
+
+    <div class="chips" id="chips"></div>
+
+    <div id="editor" contenteditable="true" data-ph="Pick a starting point above, or type your instruction here"></div>
+
+    <div class="helper">
+      <span class="left" id="blanksMsg"></span>
+      <span id="count">0/240</span>
+    </div>
+
+    <div class="banner warn" id="confirmBanner">
+      <span id="confirmMsg"></span>
+      <span class="b-act"><button class="btn primary" id="confirmReplace">Replace</button><button class="btn ghost-b" id="confirmKeep">Keep mine</button></span>
+    </div>
+
+    <div class="banner warn" id="blankBanner">
+      <span id="blankMsg"></span>
+      <span class="b-act"><button class="btn primary" id="blankFill">Fill it</button><button class="btn ghost-b" id="blankSave">Save anyway</button></span>
+    </div>
+
+    <div class="banner danger" id="overBanner"><span id="overMsg"></span></div>
+    <div class="banner success" id="savedBanner"><span>Saved. MEL will use these instructions for this campaign.</span></div>
+
+    <div class="footer">
+      <button id="resetBtn">Reset prototype</button>
+      <button id="saveBtn">Save campaign</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const TEMPLATES = [
+  {goal:"Communication style", text:"Text like I do: [short and upbeat], first names, no realtor jargon."},
+  {goal:"My script", text:"Start with [Hi, it's Vanessa with Radius], end by offering a quick call."},
+  {goal:"Follow-up workflow", text:"Try [3] times over [2 weeks]: call first, text the next day. No reply — flag me."},
+  {goal:"Boundaries & handoff", text:"If they ask about [pricing or commission], say I'll call them and flag me."}
+];
+const LIMIT=240, WARN_AT=220;
+const $=id=>document.getElementById(id);
+const editor=$("editor"), chipsEl=$("chips"), count=$("count"), blanksMsg=$("blanksMsg");
+let activeGoal=null, edited=false, pendingTpl=null;
+
+TEMPLATES.forEach(t=>{
+  const w=document.createElement("span"); w.className="chipwrap";
+  const c=document.createElement("span"); c.className="chip"; c.dataset.goal=t.goal;
+  c.innerHTML='<span class="spark">✦</span>'+t.goal;
+  const blanks=(t.text.match(/\[[^\]]+\]/g)||[]).length;
+  const tip=document.createElement("span"); tip.className="tip";
+  tip.innerHTML=t.text.replace(/\[([^\]]+)\]/g,'<span class="tk">[$1]</span>')+'<span class="tm">'+blanks+' blanks to fill · fits 240 chars</span>';
+  c.addEventListener("click",()=>pickTemplate(t));
+  w.appendChild(c); w.appendChild(tip); chipsEl.appendChild(w);
+});
+
+function hideBanners(){["confirmBanner","blankBanner","overBanner","savedBanner"].forEach(i=>$(i).classList.remove("show"));}
+
+function pickTemplate(t){
+  hideBanners();
+  const chip=chipsEl.querySelector('.chip[data-goal="'+t.goal+'"]');
+  if(chip.classList.contains("active")) return;
+  const html=t.text.replace(/\[([^\]]+)\]/g,'<span class="tok" contenteditable="false">[$1]</span>');
+  const hasText=editor.textContent.trim().length>0;
+  editor.innerHTML += (hasText?" ":"") + html;
+  chip.classList.add("active");
+  activeGoal=t.goal;
+  refresh();
+}
+
+editor.addEventListener("click",e=>{
+  const tok=e.target.closest(".tok");
+  if(tok && !tok.classList.contains("editing")) openToken(tok);
+});
+
+function openToken(tok){
+  const label=tok.textContent.replace(/^\[|\]$/g,"");
+  tok.classList.add("editing");
+  tok.innerHTML='<input placeholder="'+label+'" size="'+Math.max(label.length,8)+'">';
+  const inp=tok.querySelector("input");
+  inp.focus();
+  inp.addEventListener("keydown",ev=>{
+    if(ev.key==="Enter"){ev.preventDefault(); commitToken(tok,label,false);}
+    if(ev.key==="Tab"){ev.preventDefault(); commitToken(tok,label,true);}
+    if(ev.key==="Escape"){cancelToken(tok,label);}
+  });
+  inp.addEventListener("blur",()=>{ if(tok.classList.contains("editing")) commitToken(tok,label,false); });
+  inp.addEventListener("input",refreshCountOnly);
+}
+
+function commitToken(tok,label,jumpNext){
+  const val=tok.querySelector("input").value.trim() || label;
+  tok.replaceWith(document.createTextNode(val));
+  refresh();
+  if(jumpNext) focusNextToken();
+}
+function cancelToken(tok,label){
+  tok.classList.remove("editing");
+  tok.textContent="["+label+"]";
+  refresh();
+}
+function focusNextToken(){
+  const next=editor.querySelector(".tok:not(.editing)");
+  if(next) openToken(next);
+}
+
+editor.addEventListener("input",()=>{
+  edited=true;
+  refresh();
+});
+
+function getLen(){
+  let len=0;
+  editor.childNodes.forEach(walk);
+  function walk(n){
+    if(n.nodeType===3){len+=n.textContent.length; return;}
+    if(n.classList && n.classList.contains("editing")){
+      const inp=n.querySelector("input");
+      len+=(inp&&inp.value.length)||0; return;
+    }
+    if(n.nodeType===1){ n.childNodes.forEach(walk); }
+  }
+  return len;
+}
+
+function refreshCountOnly(){
+  const len=getLen();
+  count.textContent=len+"/"+LIMIT;
+  count.className = len>LIMIT?"over":(len>=WARN_AT?"warn":"");
+  editor.classList.toggle("overlimit",len>LIMIT);
+  $("saveBtn").disabled = len>LIMIT;
+  if(len<=LIMIT) $("overBanner").classList.remove("show");
+}
+
+function refresh(){
+  refreshCountOnly();
+  const toks=editor.querySelectorAll(".tok:not(.editing)").length + editor.querySelectorAll(".tok.editing").length;
+  if(toks>0){
+    blanksMsg.innerHTML="<b>"+toks+" blank"+(toks>1?"s":"")+" left</b> — click to edit, Enter keeps the suggestion";
+  } else if(activeGoal && editor.textContent.trim().length>0){
+    blanksMsg.textContent="Fully editable — this is plain text now";
+  } else {
+    blanksMsg.textContent="";
+  }
+  if(editor.textContent.trim().length===0){
+    activeGoal=null;
+    chipsEl.querySelectorAll(".chip").forEach(c=>c.classList.remove("active"));
+    edited=false;
+  }
+}
+
+$("saveBtn").addEventListener("click",()=>{
+  hideBanners();
+  const len=getLen();
+  if(len>LIMIT){
+    $("overMsg").textContent="Instructions are over the 240-character limit. Trim "+(len-LIMIT)+" characters to save.";
+    $("overBanner").classList.add("show"); return;
+  }
+  const toks=editor.querySelectorAll(".tok");
+  if(toks.length>0){
+    $("blankMsg").textContent=toks.length+" blank"+(toks.length>1?"s aren't":" isn't")+" filled. MEL will read "+toks[0].textContent+" literally.";
+    $("blankBanner").classList.add("show"); return;
+  }
+  $("savedBanner").classList.add("show");
+});
+
+$("blankFill").addEventListener("click",()=>{
+  $("blankBanner").classList.remove("show");
+  const t=editor.querySelector(".tok"); if(t) openToken(t);
+});
+$("blankSave").addEventListener("click",()=>{
+  $("blankBanner").classList.remove("show");
+  $("savedBanner").classList.add("show");
+});
+
+$("resetBtn").addEventListener("click",()=>{
+  editor.innerHTML=""; activeGoal=null; edited=false; pendingTpl=null;
+  chipsEl.querySelectorAll(".chip").forEach(c=>c.classList.remove("active"));
+  chipsEl.classList.remove("passive");
+  hideBanners(); refresh();
+});
+</script>
+</body>
+</html>

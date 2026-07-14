@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEL Instructions — Pre-select Templates · Wireframe v2</title>
+<style>
+  /* Radius UI 3.0 — router default tokens (DESIGN.md not mounted this session; flagged as assumption) */
+  :root{
+    --radius-bg:#FAFAFA; --radius-surface:#FFFFFF; --radius-border:#E4E4E7;
+    --radius-text:#09090B; --radius-muted:#71717A; --radius-accent:#18181B;
+    --radius-primary:#2563EB; --radius-danger:#DC2626; --radius-success:#16A34A;
+    --warn:#B45309; --warn-bg:#FFFBEB; --warn-border:#FDE68A;
+    --danger-bg:#FEF2F2; --danger-border:#FECACA;
+    --token-bg:#EFF6FF; --token-border:#BFDBFE;
+    --sp1:4px; --sp2:8px; --sp3:12px; --sp4:16px; --sp5:24px;
+    --r-sm:4px; --r-md:6px; --r-lg:8px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--radius-bg); color:var(--radius-text); font-size:13px; line-height:1.45; padding:var(--sp5);}
+  .frame{max-width:760px; margin:0 auto var(--sp5);}
+  .frame-label{font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--radius-muted); margin-bottom:var(--sp2);}
+  .frame-note{font-size:11px; color:var(--radius-muted); margin-top:var(--sp2);}
+  .card{background:var(--radius-surface); border:1px solid var(--radius-border); border-radius:var(--r-lg); padding:var(--sp4);}
+
+  .ghost{background:#F4F4F5; border:1px dashed var(--radius-border); border-radius:var(--r-md); color:var(--radius-muted); font-size:11px; display:flex; align-items:center; padding:0 var(--sp3); margin-bottom:var(--sp3); height:32px;}
+
+  .sec-title{font-size:14px; font-weight:600;}
+  .sec-sub{font-size:12px; color:var(--radius-muted); margin:2px 0 var(--sp3);}
+
+  .chips{display:flex; flex-wrap:wrap; gap:var(--sp2); margin-bottom:var(--sp2);}
+  .chip{display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 var(--sp3); border:1px solid var(--radius-border); border-radius:999px; background:var(--radius-surface); font-size:12px; color:var(--radius-text); cursor:pointer; white-space:nowrap;}
+  .chip .spark{font-size:11px; color:var(--radius-muted);}
+  .chip:hover{border-color:var(--radius-muted);}
+  .chip.active{border-color:var(--radius-primary); color:var(--radius-primary); background:var(--token-bg);}
+  .chip.active .spark{color:var(--radius-primary);}
+
+  .box{position:relative; border:1px solid var(--radius-border); border-radius:var(--r-md); background:var(--radius-surface); min-height:96px; padding:var(--sp3); font-size:13px;}
+  .box .ph{color:var(--radius-muted);}
+  .count{font-size:11px; color:var(--radius-muted); margin-top:var(--sp1);}
+  .count .warn-t{color:var(--warn); font-weight:600;}
+  .count .over-t{color:var(--radius-danger); font-weight:600;}
+
+  .tok{display:inline-block; background:var(--token-bg); border:1px solid var(--token-border); border-radius:var(--r-sm); padding:0 4px; color:var(--radius-primary); font-weight:500; cursor:pointer;}
+  .tok-edit{display:inline-flex; align-items:center; gap:4px; background:var(--radius-surface); border:1px solid var(--radius-primary); border-radius:var(--r-sm); padding:1px 4px;}
+  .tok-edit input{border:none; outline:none; font-size:13px; width:90px;}
+  .tok-edit .ok{font-size:11px; color:var(--radius-primary); font-weight:600; cursor:pointer;}
+
+  .helper{display:flex; justify-content:space-between; align-items:center; margin-top:var(--sp1);}
+  .helper .left{font-size:11px; color:var(--radius-muted);}
+  .helper .left b{color:var(--radius-primary); font-weight:600;}
+
+  .tipwrap{position:relative; display:inline-block;}
+  .tip{position:absolute; top:34px; left:0; z-index:2; width:300px; background:var(--radius-accent); color:#FAFAFA; border-radius:var(--r-md); padding:var(--sp2) var(--sp3); font-size:12px; line-height:1.5;}
+  .tip .tok-in-tip{background:rgba(255,255,255,.14); border-radius:3px; padding:0 3px;}
+  .tip .tip-meta{display:block; margin-top:4px; font-size:11px; color:#A1A1AA;}
+
+  .banner{display:flex; align-items:center; gap:var(--sp2); border-radius:var(--r-md); padding:var(--sp2) var(--sp3); font-size:12px; margin-top:var(--sp2);}
+  .banner.warn{background:var(--warn-bg); border:1px solid var(--warn-border); color:var(--warn);}
+  .banner.danger{background:var(--danger-bg); border:1px solid var(--danger-border); color:var(--radius-danger);}
+  .banner .b-act{margin-left:auto; display:flex; gap:var(--sp2); flex-shrink:0;}
+  .btn{height:24px; padding:0 var(--sp2); border-radius:var(--r-sm); border:1px solid var(--radius-border); background:var(--radius-surface); font-size:11px; font-weight:500; cursor:pointer; color:var(--radius-text);}
+  .btn.primary{background:var(--radius-primary); border-color:var(--radius-primary); color:#fff;}
+  .btn.ghost-b{border:none; background:none; color:var(--radius-muted);}
+
+  .meta-strip{max-width:760px; margin:0 auto var(--sp5); font-size:11px; color:var(--radius-muted);}
+</style>
+</head>
+<body>
+
+<div class="meta-strip">
+  <strong>MEL Prospecting — Instructions pre-select templates · wireframe v2 (mid-fi)</strong><br>
+  Chips = instruction categories (field purpose: script, communication style, workflows). Append/stack mechanic — multi-pick. Form chrome per Only me.png (grayed). 240-char hard limit. Tokens = router defaults (DESIGN.md not mounted — assumption). Matches wireframe-animatic.html v2.
+</div>
+
+<!-- ─────────────────────────── STATE 1 ─────────────────────────── -->
+<div class="frame">
+  <div class="frame-label">1 · Default — empty, chips idle</div>
+  <div class="card">
+    <div class="ghost">Assign to · Select Client · Client Type · Status · Source (unchanged form chrome)</div>
+    <div class="ghost">Set milestones · Set reminder · Tags (unchanged)</div>
+    <div class="sec-title">AI Prospecting Instructions</div>
+    <div class="sec-sub">Custom instructions help MEL understand your script trainings, communication style, and workflows</div>
+    <div class="chips">
+      <span class="chip"><span class="spark">✦</span>Communication style</span>
+      <span class="chip"><span class="spark">✦</span>My script</span>
+      <span class="chip"><span class="spark">✦</span>Follow-up workflow</span>
+      <span class="chip"><span class="spark">✦</span>Boundaries & handoff</span>
+    </div>
+    <div class="box"><span class="ph">Pick one or more starting points above, or type your instruction here</span></div>
+    <div class="count">0/240</div>
+  </div>
+  <div class="frame-note">4 category chips mirror the helper text's own promise: style, script, workflows (+ boundaries). Multi-pick — chips stack, they don't replace.</div>
+</div>
+
+<!-- ─────────────────────────── STATE 2 ─────────────────────────── -->
+<div class="frame">
+  <div class="frame-label">2 · Chip hover — template preview tooltip</div>
+  <div class="card">
+    <div class="chips">
+      <span class="chip"><span class="spark">✦</span>Communication style</span>
+      <span class="tipwrap">
+        <span class="chip" style="border-color:var(--radius-muted);"><span class="spark">✦</span>My script</span>
+        <span class="tip">Start with <span class="tok-in-tip">[Hi, it's Vanessa with Radius]</span>, end by offering a quick call.
+          <span class="tip-meta">1 blank · adds ~72 chars</span>
+        </span>
+      </span>
+      <span class="chip"><span class="spark">✦</span>Follow-up workflow</span>
+      <span class="chip"><span class="spark">✦</span>Boundaries & handoff</span>
+    </div>
+    <div class="box" style="margin-top:52px;"><span class="ph">Pick one or more starting points above, or type your instruction here</span></div>
+    <div class="count">0/240</div>
+  </div>
+  <div class="frame-note">Hover shows what will be appended + how many chars it costs. "Adds ~N chars" matters more than "fits 240" in stack mode.</div>
+</div>
+
+<!-- ─────────────────────────── STATE 3 ─────────────────────────── -->
+<div class="frame">
+  <div class="frame-label">3 · One chip picked — inline tokens pending</div>
+  <div class="card">
+    <div class="chips">
+      <span class="chip active"><span class="spark">✦</span>Communication style</span>
+      <span class="chip"><span class="spark">✦</span>My script</span>
+      <span class="chip"><span class="spark">✦</span>Follow-up workflow</span>
+      <span class="chip"><span class="spark">✦</span>Boundaries & handoff</span>
+    </div>
+    <div class="box">Text like I do: <span class="tok">[short and upbeat]</span>, first names, no realtor jargon.</div>
+    <div class="helper">
+      <span class="left"><b>1 blank left</b> — click to edit, Enter keeps the suggestion</span>
+      <span class="count" style="margin:0;">67/240</span>
+    </div>
+  </div>
+  <div class="frame-note">Active chip = provenance, stays highlighted. Re-click does nothing (no dupes). Bracket text = usable default, not an empty slot label.</div>
+</div>
+
+<!-- ─────────────────────────── STATE 4 ─────────────────────────── -->
+<div class="frame">
+  <div class="frame-label">4 · Token editing — inline input open</div>
+  <div class="card">
+    <div class="chips">
+      <span class="chip active"><span class="spark">✦</span>Communication style</span>
+      <span class="chip"><span class="spark">✦</span>My script</span>
+    </div>
+    <div class="box">Start with <span class="tok-edit"><input value="Hi, it's Vanessa with Radius"><span class="ok">↵</span></span>, end by offering a quick call.</div>
+    <div class="helper">
+      <span class="left">Last blank — Enter keeps the suggestion as-is</span>
+      <span class="count" style="margin:0;">72/240</span>
+    </div>
+  </div>
+  <div class="frame-note">Click token → inline input pre-seeded with the suggestion. Enter keeps or commits edit, Tab jumps to next blank, Esc restores. Filled tokens flatten to plain text.</div>
+</div>
+
+<!-- ─────────────────────────── STATE 5 ─────────────────────────── -->
+<div class="frame">
+  <div class="frame-label">5 · Second chip appended — stacking</div>
+  <div class="card">
+    <div class="chips">
+      <span class="chip active"><span class="spark">✦</span>Communication style</span>
+      <span class="chip active"><span class="spark">✦</span>Follow-up workflow</span>
+      <span class="chip"><span class="spark">✦</span>My script</span>
+      <span class="chip"><span class="spark">✦</span>Boundaries & handoff</span>
+    </div>
+    <div class="box">Text like I do: short and upbeat, first names, no realtor jargon. Try <span class="tok">[3]</span> times over <span class="tok">[2 weeks]</span>: call first, text the next day. No reply — flag me.</div>
+    <div class="helper">
+      <span class="left"><b>2 blanks left</b> — click to edit, Enter keeps the suggestion</span>
+      <span class="count" style="margin:0;">148/240</span>
+    </div>
+  </div>
+  <div class="frame-note">Appended template joins with a space, new tokens highlight, earlier text untouched. Both chips read active.</div>
+</div>
+
+<!-- ─────────────────────────── STATE 6 ─────────────────────────── -->
+<div class="frame">
+  <div class="frame-label">6 · All filled — plain text, near-limit warning (220+)</div>
+  <div class="card">
+    <div class="chips">
+      <span class="chip active"><span class="spark">✦</span>Communication style</span>
+      <span class="chip active"><span class="spark">✦</span>Follow-up workflow</span>
+      <span class="chip active"><span class="spark">✦</span>Boundaries & handoff</span>
+      <span class="chip"><span class="spark">✦</span>My script</span>
+    </div>
+    <div class="box">Text like I do: short and upbeat, first names, no realtor jargon. Try 3 times over 2 weeks: call first, text the next day. No reply — flag me. If they ask about pricing or commission, say I'll call them and flag me.</div>
+    <div class="helper">
+      <span class="left">Fully editable — this is plain text now</span>
+      <span class="count" style="margin:0;"><span class="warn-t">221/240</span></span>
+    </div>
+  </div>
+  <div class="frame-note">Three stacked + filled ≈ 221. Count turns amber ≥220 — signals "4th chip won't fit."</div>
+</div>
+
+<!-- ─────────────────────────── STATE 7 ─────────────────────────── -->
+<div class="frame">
+  <div class="frame-label">7 · Over limit — save blocked</div>
+  <div class="card">
+    <div class="box" style="border-color:var(--radius-danger);">Text like I do: short and upbeat, first names, no realtor jargon. Try 3 times over 2 weeks: call first, text the next day. No reply — flag me. If they ask about pricing or commission, say I'll call them and flag me. Start with Hi, it's Vanessa with Radius, end by offering a quick call.</div>
+    <div class="helper">
+      <span class="left"></span>
+      <span class="count" style="margin:0;"><span class="over-t">293/240</span></span>
+    </div>
+    <div class="banner danger">Instructions are over the 240-character limit. Trim 53 characters to save.</div>
+  </div>
+  <div class="frame-note">Stacking past the limit is allowed in the box; save is blocked. Border + count red. No modal.</div>
+</div>
+
+<!-- ─────────────────────────── STATE 8 ─────────────────────────── -->
+<div class="frame">
+  <div class="frame-label">8 · Save attempt with unfilled blanks — guard</div>
+  <div class="card">
+    <div class="box">Text like I do: short and upbeat, first names, no realtor jargon. Try 3 times over <span class="tok">[2 weeks]</span>: call first, text the next day. No reply — flag me.</div>
+    <div class="banner warn">1 blank isn’t filled. MEL will read “[2 weeks]” literally.
+      <span class="b-act"><button class="btn primary">Fill it</button><button class="btn ghost-b">Save anyway</button></span>
+    </div>
+  </div>
+  <div class="frame-note">Warn, don’t block — distracted-user friendly, literal-bracket risk explicit. “Fill it” focuses the token.</div>
+</div>
+
+<!-- ─────────────────────────── STATE 9 ─────────────────────────── -->
+<div class="frame">
+  <div class="frame-label">9 · Free-type first, chip appended after</div>
+  <div class="card">
+    <div class="chips">
+      <span class="chip"><span class="spark">✦</span>Communication style</span>
+      <span class="chip"><span class="spark">✦</span>My script</span>
+      <span class="chip active"><span class="spark">✦</span>Follow-up workflow</span>
+      <span class="chip"><span class="spark">✦</span>Boundaries & handoff</span>
+    </div>
+    <div class="box">Focus on my luxury buyer list, mention off-market options when relevant. Try <span class="tok">[3]</span> times over <span class="tok">[2 weeks]</span>: call first, text the next day. No reply — flag me.</div>
+    <div class="helper">
+      <span class="left"><b>2 blanks left</b> — click to edit, Enter keeps the suggestion</span>
+      <span class="count" style="margin:0;">155/240</span>
+    </div>
+  </div>
+  <div class="frame-note">Chips never go passive in stack mode — free-typed text and templates mix freely. Chip appends after whatever the agent wrote.</div>
+</div>
+
+</body>
+</html>

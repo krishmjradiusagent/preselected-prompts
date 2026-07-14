@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEL Prospecting — Instructions Templates · UI v1</title>
+<style>
+  /* Palette derived from Only me.png (source of truth) — DESIGN.md §15 tokens not mounted this session; swap variables on implementation. */
+  :root{
+    --bg:#F7F8FA; --surface:#FFFFFF; --border:#E4E4E7; --border-soft:#EEEEF2;
+    --text:#111322; --muted:#71717A; --faint:#A1A1AA;
+    --primary:#4F46E5; --primary-soft:#EEF2FF; --primary-border:#C7D2FE;
+    --danger:#DC2626; --danger-bg:#FEF2F2; --danger-border:#FECACA;
+    --warn:#B45309; --warn-bg:#FFFBEB; --warn-border:#FDE68A;
+    --success:#16A34A; --success-bg:#F0FDF4; --success-border:#BBF7D0;
+    --sp1:4px; --sp2:8px; --sp3:12px; --sp4:16px; --sp5:24px;
+    --r-sm:4px; --r-md:6px; --r-lg:10px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--text); font-size:13px; line-height:1.5; padding:var(--sp5);}
+  .page{max-width:820px; margin:0 auto;}
+  .page-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:var(--sp4);}
+  .page-head h1{font-size:18px; font-weight:600;}
+  .page-head .x{color:var(--muted); font-size:16px; cursor:pointer;}
+
+  .panel{background:var(--surface); border:1px solid var(--border); border-radius:var(--r-lg); padding:var(--sp4); margin-bottom:var(--sp3);}
+  .label{font-size:12px; font-weight:600; margin-bottom:var(--sp2);}
+  .label .req{color:var(--danger);}
+  .sub{font-size:12px; color:var(--muted); margin:-2px 0 var(--sp3);}
+
+  /* static chrome (per screenshot, non-interactive) */
+  .seg{display:inline-flex; background:#F4F4F5; border-radius:var(--r-md); padding:2px; margin-bottom:var(--sp3);}
+  .seg span{padding:5px 14px; border-radius:5px; font-size:12px; color:var(--muted); cursor:default;}
+  .seg span.on{background:var(--primary); color:#fff; font-weight:500;}
+  .input{height:34px; border:1px solid var(--border); border-radius:var(--r-md); display:flex; align-items:center; padding:0 var(--sp3); color:var(--text); background:var(--surface); font-size:13px; margin-bottom:var(--sp3); justify-content:space-between;}
+  .input .ph{color:var(--faint);}
+  .input .car{color:var(--faint); font-size:11px;}
+  .mchips{display:flex; flex-wrap:wrap; gap:var(--sp2);}
+  .mchip{display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 var(--sp3); border:1px solid var(--primary-border); color:var(--primary); border-radius:999px; font-size:12px; background:var(--surface); cursor:default;}
+  .mchip.sel{background:var(--primary); color:#fff; border-color:var(--primary);}
+
+  /* instructions — the live section */
+  .chips{display:flex; flex-wrap:wrap; gap:var(--sp2); margin-bottom:var(--sp2);}
+  .chipwrap{position:relative; display:inline-block;}
+  .chip{position:relative; overflow:hidden; display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 var(--sp3); border:1px solid transparent; border-radius:999px;
+    background:linear-gradient(var(--surface),var(--surface)) padding-box, linear-gradient(100deg,#7B7FF5 16%,#5A5FF2 45%,#F08068 76%,#F0A468 100%) border-box;
+    box-shadow:0 0 8px rgba(90,95,242,.16);
+    font-size:12px; color:var(--text); cursor:pointer; white-space:nowrap; user-select:none; transition:box-shadow .15s;}
+  .chip .spark{font-size:11px; background:linear-gradient(100deg,#7B7FF5 16%,#5A5FF2 45%,#F08068 76%,#F0A468 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;}
+  .chip::after{content:""; position:absolute; top:0; left:-70%; width:45%; height:100%; background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent); transform:skewX(-20deg); pointer-events:none;}
+  .chip:hover{box-shadow:0 0 12px rgba(90,95,242,.3), 0 0 12px rgba(240,128,104,.18);}
+  .chip:hover::after{animation:shimmer .7s ease;}
+  @keyframes shimmer{to{left:130%;}}
+  .chip.active{color:var(--primary); font-weight:500;
+    background:linear-gradient(var(--primary-soft),var(--primary-soft)) padding-box, linear-gradient(100deg,#7B7FF5 16%,#5A5FF2 45%,#F08068 76%,#F0A468 100%) border-box;
+    box-shadow:0 0 10px rgba(90,95,242,.3);}
+  .tip{position:absolute; top:34px; left:0; z-index:5; width:300px; background:#1F2033; color:#F4F4F5; border-radius:var(--r-md); padding:var(--sp2) var(--sp3); font-size:12px; line-height:1.5; display:none; pointer-events:none; box-shadow:0 4px 12px rgba(17,19,34,.12);}
+  .chipwrap:hover .tip{display:block;}
+  .tip .tk{background:rgba(255,255,255,.16); border-radius:3px; padding:0 3px;}
+  .tip .tm{display:block; margin-top:4px; font-size:11px; color:#9FA0B5;}
+
+  #editor{border:1px solid var(--border); border-radius:var(--r-md); background:var(--surface); min-height:120px; padding:var(--sp3); font-size:13px; outline:none; transition:border-color .12s;}
+  #editor:empty::before{content:attr(data-ph); color:var(--faint);}
+  #editor:focus{border-color:var(--primary);}
+  #editor.overlimit{border-color:var(--danger);}
+  .tok{background:var(--primary-soft); border:1px solid var(--primary-border); border-radius:var(--r-sm); padding:0 4px; color:var(--primary); font-weight:500; cursor:pointer;}
+  .tok:hover{border-color:var(--primary);}
+  .tok.editing{background:var(--surface); border-color:var(--primary);}
+  .tok input{border:none; outline:none; font:inherit; color:var(--text); min-width:60px;}
+
+  .helper{display:flex; justify-content:space-between; align-items:center; margin-top:var(--sp1); min-height:18px;}
+  .helper .left{font-size:11px; color:var(--muted);}
+  .helper .left b{color:var(--primary); font-weight:600;}
+  #count{font-size:11px; color:var(--muted); font-variant-numeric:tabular-nums;}
+  #count.warn{color:var(--warn); font-weight:600;}
+  #count.over{color:var(--danger); font-weight:600;}
+
+  .banner{display:none; align-items:center; gap:var(--sp2); border-radius:var(--r-md); padding:var(--sp2) var(--sp3); font-size:12px; margin-top:var(--sp2);}
+  .banner.show{display:flex;}
+  .banner.warn{background:var(--warn-bg); border:1px solid var(--warn-border); color:var(--warn);}
+  .banner.danger{background:var(--danger-bg); border:1px solid var(--danger-border); color:var(--danger);}
+  .banner.success{background:var(--success-bg); border:1px solid var(--success-border); color:var(--success);}
+  .b-act{margin-left:auto; display:flex; gap:var(--sp2); flex-shrink:0;}
+  .btn{height:24px; padding:0 var(--sp2); border-radius:var(--r-sm); border:1px solid var(--border); background:var(--surface); font-size:11px; font-weight:500; cursor:pointer; color:var(--text);}
+  .btn.primary{background:var(--primary); border-color:var(--primary); color:#fff;}
+  .btn.ghost-b{border:none; background:none; color:var(--muted);}
+
+  /* upload ghost (unchanged section, per screenshot) */
+  .upload{border:1.5px dashed var(--border); border-radius:var(--r-md); padding:var(--sp5); text-align:center; color:var(--muted); font-size:12px;}
+  .upload b{color:var(--primary); font-weight:500;}
+
+  .footer{display:flex; justify-content:flex-end; gap:var(--sp2); margin-top:var(--sp4);}
+  #saveBtn{height:36px; padding:0 var(--sp5); border-radius:999px; border:none; background:var(--primary); color:#fff; font-size:13px; font-weight:500; cursor:pointer;}
+  #saveBtn:disabled{opacity:.45; cursor:not-allowed;}
+  #resetBtn{height:36px; padding:0 var(--sp3); border-radius:var(--r-md); border:1px solid var(--border); background:var(--surface); font-size:12px; cursor:pointer; color:var(--muted);}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="page-head"><h1>Mel Prospecting</h1><span class="x">✕</span></div>
+
+  <div class="panel">
+    <div class="label">Assign to <span class="req">*</span></div>
+    <div class="seg"><span class="on">Only Me</span><span>All Agents</span><span>Select Agents</span></div>
+    <div class="label">Select Client <span class="req">*</span></div>
+    <div class="input">Guy Hawkins <span class="car">✕</span></div>
+    <div class="label">Client Type <span class="req">*</span></div>
+    <div class="input">Buyer <span class="car">▾</span></div>
+  </div>
+
+  <div class="panel">
+    <div class="label">Set milestones <span class="req">*</span></div>
+    <div class="mchips">
+      <span class="mchip">+ Create a search board</span>
+      <span class="mchip">+ Download client app</span>
+      <span class="mchip sel">Schedule property showing ✕</span>
+      <span class="mchip sel">Schedule client meetings ✕</span>
+      <span class="mchip">+ Home valuation report</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="label">AI Prospecting Instructions</div>
+    <div class="sub">Custom instructions help MEL understand your script trainings, communication style, and workflows</div>
+
+    <div class="chips" id="chips"></div>
+
+    <div id="editor" contenteditable="true" data-ph="Pick one or more starting points above, or type your instruction here"></div>
+
+    <div class="helper">
+      <span class="left" id="blanksMsg"></span>
+      <span id="count">0/240</span>
+    </div>
+
+    <div class="banner warn" id="blankBanner">
+      <span id="blankMsg"></span>
+      <span class="b-act"><button class="btn primary" id="blankFill">Fill it</button><button class="btn ghost-b" id="blankSave">Save anyway</button></span>
+    </div>
+    <div class="banner danger" id="overBanner"><span id="overMsg"></span></div>
+    <div class="banner success" id="savedBanner"><span>Saved. MEL will use these instructions for this campaign.</span></div>
+  </div>
+
+  <div class="panel">
+    <div class="label">Script Training</div>
+    <div class="sub">Attach script training material to guide Mel's prospecting behavior</div>
+    <div class="upload"><b>Drag and drop a file to upload</b><br>Supported formats: PDF, DOC, DOCX, TXT (Max 10MB)</div>
+  </div>
+
+  <div class="footer">
+    <button id="resetBtn">Reset demo</button>
+    <button id="saveBtn">Save campaign</button>
+  </div>
+</div>
+
+<script>
+const TEMPLATES = [
+  {goal:"Communication style", text:"Text like I do: [short and upbeat], first names, no realtor jargon."},
+  {goal:"My script", text:"Start with [Hi, it's Vanessa with Radius], end by offering a quick call."},
+  {goal:"Follow-up workflow", text:"Try [3] times over [2 weeks]: call first, text the next day. No reply — flag me."},
+  {goal:"Boundaries & handoff", text:"If they ask about [pricing or commission], say I'll call them and flag me."}
+];
+const LIMIT=240, WARN_AT=220;
+const $=id=>document.getElementById(id);
+const editor=$("editor"), chipsEl=$("chips"), count=$("count"), blanksMsg=$("blanksMsg");
+let hasTemplate=false;
+
+TEMPLATES.forEach(t=>{
+  const w=document.createElement("span"); w.className="chipwrap";
+  const c=document.createElement("span"); c.className="chip"; c.dataset.goal=t.goal;
+  c.innerHTML='<span class="spark">✦</span>'+t.goal;
+  const blanks=(t.text.match(/\[[^\]]+\]/g)||[]).length;
+  const tip=document.createElement("span"); tip.className="tip";
+  tip.innerHTML=t.text.replace(/\[([^\]]+)\]/g,'<span class="tk">[$1]</span>')+'<span class="tm">'+blanks+' blanks · adds ~'+t.text.length+' chars</span>';
+  c.addEventListener("click",()=>pickTemplate(t,c));
+  w.appendChild(c); w.appendChild(tip); chipsEl.appendChild(w);
+});
+
+function hideBanners(){["blankBanner","overBanner","savedBanner"].forEach(i=>$(i).classList.remove("show"));}
+
+function pickTemplate(t,chip){
+  hideBanners();
+  if(chip.classList.contains("active")) return;
+  const html=t.text.replace(/\[([^\]]+)\]/g,'<span class="tok" contenteditable="false">[$1]</span>');
+  const hasText=editor.textContent.trim().length>0;
+  editor.innerHTML += (hasText?" ":"") + html;
+  chip.classList.add("active");
+  hasTemplate=true;
+  refresh();
+  const first=editor.querySelector(".tok");
+  if(first) first.scrollIntoView({block:"nearest"});
+}
+
+editor.addEventListener("click",e=>{
+  const tok=e.target.closest(".tok");
+  if(tok && !tok.classList.contains("editing")) openToken(tok);
+});
+
+function openToken(tok){
+  const label=tok.textContent.replace(/^\[|\]$/g,"");
+  tok.classList.add("editing");
+  tok.innerHTML='<input placeholder="'+label+'" size="'+Math.max(label.length,8)+'">';
+  const inp=tok.querySelector("input");
+  inp.focus();
+  inp.addEventListener("keydown",ev=>{
+    if(ev.key==="Enter"){ev.preventDefault(); commitToken(tok,label,false);}
+    if(ev.key==="Tab"){ev.preventDefault(); commitToken(tok,label,true);}
+    if(ev.key==="Escape"){cancelToken(tok,label);}
+  });
+  inp.addEventListener("blur",()=>{ if(tok.classList.contains("editing")) commitToken(tok,label,false); });
+  inp.addEventListener("input",refreshCountOnly);
+}
+
+function commitToken(tok,label,jumpNext){
+  const val=tok.querySelector("input").value.trim() || label;
+  tok.replaceWith(document.createTextNode(val));
+  refresh();
+  if(jumpNext) focusNextToken();
+}
+function cancelToken(tok,label){
+  tok.classList.remove("editing");
+  tok.textContent="["+label+"]";
+  refresh();
+}
+function focusNextToken(){
+  const next=editor.querySelector(".tok:not(.editing)");
+  if(next) openToken(next);
+}
+
+editor.addEventListener("input",refresh);
+
+function getLen(){
+  let len=0;
+  editor.childNodes.forEach(walk);
+  function walk(n){
+    if(n.nodeType===3){len+=n.textContent.length; return;}
+    if(n.classList && n.classList.contains("editing")){
+      const inp=n.querySelector("input");
+      len+=(inp&&inp.value.length)||0; return;
+    }
+    if(n.nodeType===1){ n.childNodes.forEach(walk); }
+  }
+  return len;
+}
+
+function refreshCountOnly(){
+  const len=getLen();
+  count.textContent=len+"/"+LIMIT;
+  count.className = len>LIMIT?"over":(len>=WARN_AT?"warn":"");
+  editor.classList.toggle("overlimit",len>LIMIT);
+  $("saveBtn").disabled = len>LIMIT;
+  if(len<=LIMIT) $("overBanner").classList.remove("show");
+}
+
+function refresh(){
+  refreshCountOnly();
+  const toks=editor.querySelectorAll(".tok").length;
+  if(toks>0){
+    blanksMsg.innerHTML="<b>"+toks+" blank"+(toks>1?"s":"")+" left</b> — click to edit, Enter keeps the suggestion";
+  } else if(hasTemplate && editor.textContent.trim().length>0){
+    blanksMsg.textContent="Fully editable — this is plain text now";
+  } else {
+    blanksMsg.textContent="";
+  }
+  if(editor.textContent.trim().length===0){
+    hasTemplate=false;
+    chipsEl.querySelectorAll(".chip").forEach(c=>c.classList.remove("active"));
+  }
+}
+
+$("saveBtn").addEventListener("click",()=>{
+  hideBanners();
+  const len=getLen();
+  if(len>LIMIT){
+    $("overMsg").textContent="Instructions are over the 240-character limit. Trim "+(len-LIMIT)+" characters to save.";
+    $("overBanner").classList.add("show"); return;
+  }
+  const toks=editor.querySelectorAll(".tok");
+  if(toks.length>0){
+    $("blankMsg").textContent=toks.length+" blank"+(toks.length>1?"s aren't":" isn't")+" filled. MEL will read "+toks[0].textContent+" literally.";
+    $("blankBanner").classList.add("show"); return;
+  }
+  $("savedBanner").classList.add("show");
+});
+
+$("blankFill").addEventListener("click",()=>{
+  $("blankBanner").classList.remove("show");
+  const t=editor.querySelector(".tok"); if(t) openToken(t);
+});
+$("blankSave").addEventListener("click",()=>{
+  $("blankBanner").classList.remove("show");
+  $("savedBanner").classList.add("show");
+});
+
+$("resetBtn").addEventListener("click",()=>{
+  editor.innerHTML=""; hasTemplate=false;
+  chipsEl.querySelectorAll(".chip").forEach(c=>c.classList.remove("active"));
+  hideBanners(); refresh();
+});
+</script>
+</body>
+</html>

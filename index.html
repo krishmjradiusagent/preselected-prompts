@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <template id="__bundler_thumbnail">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#5A5FF2"/><g fill="#fff"><circle cx="70" cy="90" r="10"/><circle cx="100" cy="90" r="10"/><circle cx="130" cy="90" r="10"/><rect x="60" y="120" width="80" height="14" rx="7"/></g></svg>
+  </template>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    body { margin: 0; background: rgb(249,250,251); }
+    .mel-x-btn:hover { background: rgb(243,244,246); }
+    .mel-chip-outline:hover { background: rgb(238,242,255); }
+    .mel-btn-primary:hover { background: rgb(73,78,224); }
+    .mel-btn-tertiary:hover { background: rgb(249,250,251); }
+    .mel-navlink:hover { color: rgb(90,95,242); }
+    .mel-chipwrap:hover .mel-tip { display: block !important; }
+    .mel-editor:focus { outline: 1.5px solid rgb(90,95,242); outline-offset: -1.5px; }
+    .mel-ai-chip { position: relative; overflow: hidden; transition: box-shadow .15s; }
+    .mel-ai-chip::after { content:""; position:absolute; top:0; left:-70%; width:45%; height:100%; background:linear-gradient(100deg,transparent,rgba(255,255,255,0.75),transparent); transform:skewX(-20deg); pointer-events:none; }
+    .mel-ai-chip:hover::after { animation: mel-chip-shimmer .7s ease; }
+    .mel-ai-chip:hover { box-shadow: 0 0 12px rgba(90,95,242,0.3), 0 0 12px rgba(240,128,104,0.18) !important; }
+    @keyframes mel-chip-shimmer { to { left: 130%; } }
+  </style>
+</helmet>
+
+<div style="width:100%;background:rgb(255,255,255);position:relative;font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;">
+
+  <!-- Primary Navigation (Agent Logged In) -->
+  <div style="height:70px;background:rgb(255,255,255);box-shadow:0px 4px 4px 0px rgba(0,0,0,0.18);position:relative;display:flex;align-items:center;padding:0 28px;box-sizing:border-box;">
+    <div style="position:absolute;right:186px;top:0;width:1px;height:70px;background:rgb(239,239,239);"></div>
+    <div style="display:flex;align-items:center;gap:14px;flex-shrink:0;">
+      <svg width="121" height="26" viewBox="0 0 460 99" style="color:rgb(48,48,48);flex-shrink:0;">
+        <g>
+          <path d="M 0 17.412 C 0 22.208 1.948 26.568 5.106 29.717 C 8.255 32.866 12.616 34.824 17.412 34.824 C 22.208 34.824 26.568 32.876 29.717 29.717 C 32.866 26.568 34.824 22.208 34.824 17.412 C 34.824 12.616 32.876 8.255 29.717 5.106 C 26.568 1.957 22.208 0 17.412 0 C 12.616 0 8.255 1.948 5.106 5.106 C 1.948 8.255 0 12.606 0 17.412 Z M 17.412 2.946 C 21.394 2.946 25.018 4.564 27.634 7.19 C 30.25 9.806 31.878 13.42 31.878 17.412 C 31.878 21.404 30.25 25.008 27.625 27.625 C 25.008 30.241 21.394 31.868 17.402 31.868 C 13.42 31.868 9.796 30.25 7.18 27.625 C 4.564 25.008 2.936 21.394 2.936 17.402 C 2.936 13.41 4.554 9.806 7.18 7.18 C 9.806 4.573 13.42 2.946 17.412 2.946 Z" fill="currentColor" transform="translate(31.868,32.317)"></path>
+          <path d="M 25.086 27.689 C 25.086 20.461 22.334 13.863 17.819 8.882 C 13.633 4.26 7.936 1.044 1.512 0.017 C 0.717 -0.109 0 0.501 0 1.305 L 0 1.664 C 0 2.303 0.465 2.846 1.095 2.952 C 6.87 3.892 11.986 6.809 15.726 10.985 C 19.708 15.423 22.121 21.275 22.121 27.689 C 22.121 30.616 21.617 33.426 20.687 36.032 C 19.883 38.29 18.768 40.392 17.393 42.301 C 17.015 42.824 17.073 43.541 17.528 43.987 L 17.78 44.239 C 18.352 44.811 19.292 44.733 19.757 44.084 C 21.278 41.981 22.518 39.666 23.419 37.185 C 24.495 34.22 25.086 31.023 25.086 27.689 Z" fill="currentColor" transform="translate(52.226,22.04)"></path>
+          <path d="M 23.058 0.02 C 17.177 0.999 11.915 3.818 7.875 7.859 C 3.805 11.928 0.976 17.248 0.017 23.178 C -0.109 23.982 0.492 24.718 1.305 24.718 L 1.654 24.718 C 2.303 24.718 2.836 24.234 2.943 23.594 C 3.815 18.314 6.334 13.575 9.958 9.952 C 13.563 6.347 18.262 3.828 23.504 2.946 C 24.202 2.83 24.725 2.248 24.725 1.541 L 24.725 1.415 C 24.725 0.543 23.93 -0.125 23.058 0.02 Z" fill="currentColor" transform="translate(21.601,22.056)"></path>
+          <path d="M 8.882 17.819 C 13.863 22.334 20.461 25.086 27.689 25.086 C 31.023 25.086 34.22 24.495 37.185 23.419 C 39.666 22.518 41.981 21.278 44.084 19.757 C 44.733 19.282 44.811 18.342 44.239 17.78 L 43.987 17.528 C 43.532 17.073 42.815 17.024 42.301 17.393 C 40.392 18.768 38.28 19.883 36.032 20.687 C 33.426 21.617 30.616 22.121 27.689 22.121 C 21.275 22.121 15.423 19.699 10.985 15.726 C 6.809 11.986 3.892 6.87 2.952 1.095 C 2.846 0.465 2.303 0 1.664 0 L 1.305 0 C 0.501 0 -0.109 0.717 0.017 1.512 C 1.044 7.936 4.27 13.633 8.882 17.819 Z" fill="currentColor" transform="translate(21.591,52.675)"></path>
+          <path d="M 1.453 10.691 C 5.145 10.274 8.682 9.334 11.986 7.939 C 15.271 6.563 18.313 4.742 21.065 2.552 C 21.675 2.067 21.724 1.156 21.171 0.614 L 21.142 0.585 L 20.939 0.381 C 20.474 -0.084 19.728 -0.132 19.204 0.284 C 16.675 2.29 13.866 3.966 10.842 5.236 C 7.8 6.515 4.554 7.377 1.153 7.765 C 0.494 7.842 0 8.394 0 9.063 L 0 9.354 L 0 9.393 C 0 10.177 0.678 10.778 1.453 10.691 Z" fill="currentColor" transform="translate(52.226,77.399)"></path>
+          <path d="M 0.585 21.142 L 0.614 21.171 C 1.166 21.724 2.067 21.675 2.552 21.065 C 4.742 18.313 6.554 15.261 7.939 11.986 C 9.325 8.682 10.265 5.145 10.691 1.453 C 10.778 0.678 10.168 0 9.393 0 L 9.354 0 L 9.063 0 C 8.404 0 7.842 0.494 7.765 1.153 C 7.377 4.554 6.505 7.8 5.236 10.842 C 3.966 13.866 2.3 16.675 0.284 19.204 C -0.132 19.728 -0.084 20.464 0.381 20.939 L 0.585 21.142 Z" fill="currentColor" transform="translate(76.96,52.675)"></path>
+          <path d="M 38.661 0 C 28.002 0 18.342 4.331 11.337 11.337 C 4.341 18.332 0 28.002 0 38.661 C 0 48.825 3.944 58.069 10.377 64.968 C 16.501 71.527 24.873 75.965 34.262 77.031 C 34.31 77.041 34.359 77.041 34.407 77.041 C 35.114 77.041 35.705 76.459 35.705 75.732 L 35.705 75.694 L 35.705 75.403 C 35.705 74.744 35.211 74.182 34.552 74.105 C 25.861 73.107 18.11 68.979 12.461 62.884 C 6.56 56.518 2.955 48.011 2.955 38.661 C 2.955 28.816 6.957 19.892 13.42 13.43 C 19.883 6.967 28.807 2.965 38.651 2.965 C 47.992 2.965 56.509 6.579 62.875 12.47 C 68.969 18.119 73.097 25.871 74.095 34.562 C 74.172 35.221 74.725 35.715 75.393 35.715 L 75.684 35.715 L 75.723 35.715 C 76.498 35.715 77.108 35.037 77.021 34.271 C 75.955 24.892 71.518 16.511 64.958 10.387 C 58.069 3.944 48.815 0 38.661 0 Z" fill="currentColor" transform="translate(10.619,11.069)"></path>
+          <path d="M 49.28 0 C 35.686 0 23.371 5.523 14.447 14.447 C 5.523 23.371 0 35.686 0 49.28 C 0 55.54 1.182 61.528 3.333 67.031 C 5.3 72.07 8.071 76.701 11.482 80.79 C 11.753 81.12 12.141 81.285 12.528 81.285 C 12.877 81.285 13.226 81.149 13.497 80.887 L 13.643 80.742 C 14.147 80.238 14.185 79.444 13.73 78.901 C 10.513 75.035 7.897 70.646 6.056 65.888 C 4.06 60.733 2.955 55.133 2.955 49.28 C 2.955 36.51 8.149 24.931 16.54 16.54 C 24.921 8.149 36.51 2.955 49.28 2.955 C 55.133 2.955 60.733 4.06 65.888 6.056 C 70.665 7.907 75.064 10.532 78.93 13.769 C 79.172 13.972 79.473 14.079 79.773 14.079 C 80.112 14.079 80.442 13.953 80.693 13.701 L 80.878 13.517 L 80.926 13.468 C 81.469 12.926 81.43 12.034 80.839 11.54 C 76.74 8.1 72.089 5.31 67.031 3.333 C 61.528 1.182 55.54 0 49.28 0 Z" fill="currentColor" transform="translate(0,0.449)"></path>
+          <path d="M 77.976 14.277 C 75.999 9.22 73.208 4.569 69.778 0.47 C 69.284 -0.121 68.393 -0.16 67.85 0.383 L 67.802 0.431 L 67.618 0.615 C 67.143 1.09 67.104 1.856 67.54 2.379 C 70.776 6.245 73.402 10.644 75.253 15.421 C 77.249 20.576 78.354 26.176 78.354 32.028 C 78.354 44.799 73.16 56.378 64.769 64.769 C 56.378 73.16 44.799 78.354 32.028 78.354 C 26.176 78.354 20.576 77.249 15.421 75.253 C 10.644 73.402 6.245 70.776 2.379 67.54 C 1.856 67.104 1.09 67.133 0.615 67.618 L 0.431 67.802 L 0.383 67.85 C -0.16 68.393 -0.121 69.284 0.47 69.778 C 4.569 73.208 9.22 75.999 14.277 77.976 C 19.781 80.127 25.769 81.309 32.028 81.309 C 45.613 81.309 57.938 75.786 66.852 66.862 C 75.776 57.938 81.299 45.623 81.299 32.038 C 81.309 25.769 80.127 19.791 77.976 14.277 Z" fill="currentColor" transform="translate(17.242,17.691)"></path>
+        </g>
+        <g transform="translate(125,20)">
+          <path d="M 36.541 56.896 L 41.527 56.896 L 25.75 32.126 C 34.579 31.146 40.628 24.688 40.628 16.676 C 40.628 7.848 33.189 1.308 23.461 1.308 L 0 1.308 L 0 56.896 L 4.169 56.896 L 4.169 32.208 L 20.764 32.208 L 36.541 56.896 Z M 4.169 5.395 L 23.461 5.395 C 30.982 5.395 36.296 10.137 36.296 16.676 C 36.296 23.216 31.064 28.121 23.461 28.121 L 4.169 28.121 L 4.169 5.395 Z" fill="currentColor"></path>
+          <path d="M 105.807 56.896 L 110.303 56.896 L 86.924 1.308 L 82.101 1.308 L 58.966 56.896 L 63.544 56.896 L 70.247 40.71 L 99.022 40.71 L 105.807 56.896 Z M 71.882 36.704 L 84.553 6.213 L 97.306 36.704 L 71.882 36.704 Z" fill="currentColor"></path>
+          <path d="M 148.447 1.308 L 130.708 1.308 L 130.708 56.896 L 148.447 56.896 C 165.368 56.896 178.284 45.288 178.284 29.102 C 178.284 12.916 165.368 1.308 148.447 1.308 Z M 148.447 52.808 L 134.877 52.808 L 134.877 5.395 L 148.447 5.395 C 163.243 5.395 174.033 15.368 174.033 29.102 C 174.033 42.917 163.243 52.808 148.447 52.808 Z" fill="currentColor"></path>
+          <path d="M 198.35 1.308 L 198.35 56.896 L 202.519 56.896 L 202.519 1.308 L 198.35 1.308 Z" fill="currentColor"></path>
+          <path d="M 270.858 1.308 L 270.858 32.535 C 270.858 45.615 263.256 54.116 251.648 54.116 C 239.958 54.116 232.274 45.615 232.274 32.535 L 232.274 1.308 L 228.105 1.308 L 228.105 32.535 C 228.105 47.985 237.424 58.204 251.648 58.204 C 265.79 58.204 275.109 47.985 275.109 32.535 L 275.109 1.308 L 270.858 1.308 Z" fill="currentColor"></path>
+          <path d="M 335.331 42.345 C 335.331 31.799 324.295 28.857 315.712 26.813 C 309.744 25.342 301.488 23.053 301.488 15.205 C 301.488 8.583 307.537 4.169 315.548 4.169 C 323.968 4.169 329.527 8.91 330.753 14.96 L 334.841 13.652 C 333.206 5.395 325.603 0 315.63 0 C 305.003 0 297.237 6.295 297.237 15.368 C 297.237 26.159 307.946 29.265 315.058 30.982 C 322.824 32.862 331.08 34.988 331.08 42.59 C 331.08 49.293 324.541 54.116 315.712 54.116 C 306.802 54.116 300.344 49.457 299.036 43.244 L 294.948 44.552 C 296.583 52.645 304.84 58.204 315.467 58.204 C 327.075 58.204 335.331 51.582 335.331 42.345 Z" fill="currentColor"></path>
+        </g>
+      </svg>
+    </div>
+    <div style="flex-grow:1;display:flex;justify-content:center;align-items:center;gap:24px;">
+      <span class="mel-navlink" style="font-size:15px;color:rgb(48,48,48);cursor:default;display:flex;align-items:center;gap:4px;">Our Brokerage <i data-lucide="chevron-down" style="width:14px;height:14px;"></i></span>
+      <span class="mel-navlink" style="font-size:15px;color:rgb(48,48,48);cursor:default;">Our Community</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px;flex-shrink:0;">
+      <img src="assets/avatar.jpg" alt="Vanessa Brown" style="width:40px;height:40px;border-radius:50%;object-fit:cover;flex-shrink:0;">
+      <div style="display:flex;flex-direction:column;gap:3px;">
+        <span style="font-size:14px;font-weight:400;color:rgb(48,48,48);white-space:nowrap;">Vanessa Brown</span>
+        <div style="display:flex;align-items:center;gap:4px;">
+          <i data-lucide="badge-check" style="width:11px;height:11px;color:rgb(90,95,242);"></i>
+          <span style="font-size:11px;color:rgb(48,48,48);white-space:nowrap;">Radius Agent</span>
+        </div>
+      </div>
+      <i data-lucide="chevron-down" style="width:15px;height:15px;color:rgb(48,48,48);flex-shrink:0;"></i>
+    </div>
+  </div>
+
+  <!-- Body: sidebar + content -->
+  <div style="display:flex;align-items:flex-start;">
+
+    <!-- Collapsed Sidebar Rail -->
+    <div style="width:72px;min-width:72px;background:rgb(255,255,255);box-shadow:inset 0 0 0 1px rgb(229,231,235);display:flex;flex-direction:column;align-items:center;gap:24px;padding:20px 8px;box-sizing:border-box;color:rgb(31,41,55);">
+      <img src="assets/sidebar-logo.png" alt="Radius" style="width:32px;height:auto;object-fit:contain;flex-shrink:0;">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:2px;">
+        <div style="width:36px;height:36px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:rgb(31,41,55);"><i data-lucide="users" style="width:20px;height:20px;"></i></div>
+        <div style="width:36px;height:36px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:rgb(31,41,55);"><i data-lucide="file-text" style="width:20px;height:20px;"></i></div>
+        <div style="width:36px;height:36px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:rgb(31,41,55);"><i data-lucide="bar-chart-2" style="width:20px;height:20px;"></i></div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:2px;">
+        <div style="width:36px;height:36px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:rgb(31,41,55);"><i data-lucide="search" style="width:20px;height:20px;"></i></div>
+        <div style="width:36px;height:36px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:rgb(31,41,55);"><i data-lucide="store" style="width:20px;height:20px;"></i></div>
+        <div style="width:36px;height:36px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:rgb(31,41,55);"><i data-lucide="layout-grid" style="width:20px;height:20px;"></i></div>
+        <div style="width:36px;height:36px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:rgb(31,41,55);"><i data-lucide="gift" style="width:20px;height:20px;"></i></div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:2px;">
+        <div style="width:36px;height:36px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:rgb(31,41,55);"><i data-lucide="rss" style="width:20px;height:20px;"></i></div>
+        <div style="width:36px;height:36px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:rgb(31,41,55);"><i data-lucide="briefcase" style="width:20px;height:20px;"></i></div>
+        <div style="width:36px;height:36px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:rgb(31,41,55);"><i data-lucide="users-round" style="width:20px;height:20px;"></i></div>
+        <div style="width:36px;height:36px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:rgb(31,41,55);"><i data-lucide="megaphone" style="width:20px;height:20px;"></i></div>
+      </div>
+      <div style="flex-grow:1;"></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:2px;">
+        <div style="width:36px;height:36px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:rgb(31,41,55);"><i data-lucide="bell" style="width:20px;height:20px;"></i></div>
+        <div style="width:36px;height:36px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:rgb(31,41,55);"><i data-lucide="life-buoy" style="width:20px;height:20px;"></i></div>
+        <div style="width:36px;height:36px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:rgb(31,41,55);"><i data-lucide="settings" style="width:20px;height:20px;"></i></div>
+      </div>
+    </div>
+
+    <!-- Main content -->
+    <div style="flex-grow:1;display:flex;flex-direction:column;gap:28px;padding:33px 0;box-sizing:border-box;">
+
+      <!-- Title row -->
+      <div style="display:flex;align-items:center;gap:40px;padding:0 32px;box-sizing:border-box;">
+        <span style="flex-grow:1;font-size:24px;font-weight:600;line-height:1.35;letter-spacing:-0.02em;color:rgb(55,65,81);">Mel Prospecting</span>
+        <button class="mel-x-btn" style="width:28px;height:28px;border-radius:6px;border:none;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;color:rgb(90,95,242);"><i data-lucide="x" style="width:20px;height:20px;"></i></button>
+      </div>
+
+      <!-- Form card -->
+      <div style="padding:16px 18px;display:flex;flex-direction:column;gap:24px;box-sizing:border-box;">
+
+        <!-- Assign to -->
+        <div style="width:100%;border-radius:10px;background:rgb(255,255,255);box-shadow:inset 0 0 0 1px rgb(229,231,235);padding:20px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box;">
+          <div style="display:flex;align-items:center;gap:3px;">
+            <span style="font-size:13px;font-weight:600;letter-spacing:0.3px;color:rgb(17,24,39);">Assign to</span>
+            <span style="font-size:13px;font-weight:600;color:rgb(239,68,68);">*</span>
+          </div>
+          <div style="border-radius:8px;background:rgb(243,244,246);display:flex;gap:2px;padding:3px;box-sizing:border-box;width:fit-content;">
+            <div style="border-radius:6px;background:rgb(90,95,242);box-shadow:0px 1px 2px 0px rgba(0,0,0,0.08);padding:7px 16px;"><span style="font-size:12px;font-weight:600;letter-spacing:0.3px;color:rgb(255,255,255);white-space:nowrap;">Only Me</span></div>
+            <div style="border-radius:6px;padding:7px 16px;"><span style="font-size:12px;font-weight:600;letter-spacing:0.3px;color:rgb(107,114,128);white-space:nowrap;">All Agents</span></div>
+            <div style="border-radius:6px;padding:7px 16px;"><span style="font-size:12px;font-weight:600;letter-spacing:0.3px;color:rgb(107,114,128);white-space:nowrap;">Select Agents</span></div>
+          </div>
+          <div style="border-radius:8px;background:rgb(249,250,251);box-shadow:inset 0 0 0 1px rgba(90,95,242,0.2);display:flex;align-items:center;gap:12px;padding:11px 14px;box-sizing:border-box;">
+            <div style="width:36px;height:36px;border-radius:18px;background:rgb(238,242,255);box-shadow:inset 0 0 0 1.5px rgba(90,95,242,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <span style="font-size:11.88px;font-weight:700;color:rgb(90,95,242);">TL</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:2px;flex-grow:1;">
+              <span style="font-size:13px;font-weight:600;letter-spacing:0.3px;color:rgb(17,24,39);">You (Team Leader)</span>
+              <span style="font-size:12px;color:rgb(107,114,128);letter-spacing:0.3px;">Only your clients will be prospected</span>
+            </div>
+            <div style="border-radius:20px;background:rgb(238,242,255);padding:3px 10px;">
+              <span style="font-size:10px;font-weight:600;letter-spacing:0.3px;color:rgb(90,95,242);white-space:nowrap;">Only Me</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Select Client / Select Group -->
+        <div style="border-radius:8px;background:rgb(255,255,255);box-shadow:inset 0 0 0 1px rgb(229,231,235);padding:16px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box;">
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <span style="font-size:14px;font-weight:500;line-height:16px;color:rgb(17,24,39);">Select Client *</span>
+            <div style="height:40px;border-radius:8px;background:rgb(255,255,255);box-shadow:inset 0 0 0 1px rgb(229,231,235);display:flex;align-items:center;gap:12px;padding:8px 12px;box-sizing:border-box;">
+              <div style="display:flex;align-items:center;gap:8px;flex-grow:1;">
+                <div style="width:20px;height:20px;border-radius:3px;background:rgba(17,24,39,0.2);flex-shrink:0;"></div>
+                <span style="font-size:14px;color:rgb(156,163,175);white-space:nowrap;">Guy Hawkins</span>
+              </div>
+              <i data-lucide="x" style="width:18px;height:18px;color:rgb(107,114,128);flex-shrink:0;"></i>
+            </div>
+          </div>
+          <span style="font-size:14px;font-weight:500;color:rgb(17,24,39);">or</span>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <span style="font-size:14px;font-weight:500;line-height:16px;color:rgb(17,24,39);">Select Group *</span>
+            <div style="border-radius:8px;background:rgb(249,250,251);box-shadow:0px 1px 2px 0px rgba(16,24,40,0.04);display:flex;">
+              <div style="border-radius:8px;background:rgb(255,255,255);box-shadow:inset 0 0 0 1px rgb(229,231,235),0px 1px 2px 0px rgba(16,24,40,0.04);flex-grow:1;display:flex;align-items:center;gap:12px;padding:12px;box-sizing:border-box;">
+                <span style="font-size:14px;color:rgb(156,163,175);flex-grow:1;white-space:nowrap;">Select a group</span>
+                <i data-lucide="chevron-down" style="width:16px;height:16px;color:rgb(31,41,55);flex-shrink:0;"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Client Type / Status / Source -->
+        <div style="border-radius:8px;background:rgb(255,255,255);box-shadow:inset 0 0 0 1px rgb(229,231,235);padding:16px;display:flex;flex-direction:column;gap:24px;box-sizing:border-box;">
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <span style="font-size:14px;font-weight:500;line-height:16px;color:rgb(17,24,39);">Client Type *</span>
+            <div style="border-radius:8px;background:rgb(249,250,251);box-shadow:0px 1px 2px 0px rgba(16,24,40,0.04);display:flex;">
+              <div style="border-radius:8px;background:rgb(255,255,255);box-shadow:inset 0 0 0 1px rgb(229,231,235),0px 1px 2px 0px rgba(16,24,40,0.04);flex-grow:1;display:flex;align-items:center;gap:12px;padding:12px;box-sizing:border-box;">
+                <span style="font-size:14px;color:rgb(17,24,39);flex-grow:1;white-space:nowrap;">Buyer</span>
+                <i data-lucide="chevron-down" style="width:16px;height:16px;color:rgb(31,41,55);flex-shrink:0;"></i>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <span style="font-size:14px;font-weight:500;line-height:16px;color:rgb(17,24,39);">Status *</span>
+            <div style="border-radius:8px;background:rgb(249,250,251);box-shadow:0px 1px 2px 0px rgba(16,24,40,0.04);display:flex;">
+              <div style="border-radius:8px;background:rgb(255,255,255);box-shadow:inset 0 0 0 1px rgb(229,231,235),0px 1px 2px 0px rgba(16,24,40,0.04);flex-grow:1;display:flex;align-items:center;gap:12px;padding:12px;box-sizing:border-box;">
+                <span style="font-size:14px;color:rgb(156,163,175);flex-grow:1;white-space:nowrap;">Select a status</span>
+                <i data-lucide="chevron-down" style="width:16px;height:16px;color:rgb(31,41,55);flex-shrink:0;"></i>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <span style="font-size:14px;font-weight:500;line-height:16px;color:rgb(17,24,39);">Source *</span>
+            <div style="border-radius:8px;background:rgb(249,250,251);box-shadow:0px 1px 2px 0px rgba(16,24,40,0.04);display:flex;">
+              <div style="border-radius:8px;background:rgb(255,255,255);box-shadow:inset 0 0 0 1px rgb(229,231,235),0px 1px 2px 0px rgba(16,24,40,0.04);flex-grow:1;display:flex;align-items:center;gap:12px;padding:12px;box-sizing:border-box;">
+                <span style="font-size:14px;color:rgb(156,163,175);flex-grow:1;white-space:nowrap;">Select a source</span>
+                <i data-lucide="chevron-down" style="width:16px;height:16px;color:rgb(31,41,55);flex-shrink:0;"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Set milestones -->
+        <div style="border-radius:8px;background:rgb(255,255,255);box-shadow:inset 0 0 0 1px rgb(229,231,235);padding:16px;display:flex;flex-direction:column;gap:24px;box-sizing:border-box;">
+          <span style="font-size:14px;font-weight:500;line-height:16px;color:rgb(17,24,39);">Set milestones *</span>
+          <div style="display:flex;flex-wrap:wrap;gap:11px;">
+            <div class="mel-chip-outline" style="border-radius:24px;box-shadow:inset 0 0 0 1px rgb(90,95,242);display:flex;align-items:center;gap:8px;padding:6px 12px;cursor:pointer;">
+              <i data-lucide="sparkles" style="width:16px;height:16px;color:rgb(90,95,242);"></i>
+              <span style="font-size:14px;font-weight:500;line-height:16px;color:rgb(90,95,242);white-space:nowrap;">Create a search board</span>
+            </div>
+            <div class="mel-chip-outline" style="border-radius:24px;box-shadow:inset 0 0 0 1px rgb(90,95,242);display:flex;align-items:center;gap:8px;padding:6px 12px;cursor:pointer;">
+              <i data-lucide="sparkles" style="width:16px;height:16px;color:rgb(90,95,242);"></i>
+              <span style="font-size:14px;font-weight:500;line-height:16px;color:rgb(90,95,242);white-space:nowrap;">Download client app</span>
+            </div>
+            <div style="border-radius:24px;background:rgb(90,95,242);display:flex;align-items:center;gap:8px;padding:6px 12px;">
+              <span style="font-size:14px;font-weight:500;line-height:16px;color:rgb(255,255,255);white-space:nowrap;">Schedule property showing</span>
+              <i data-lucide="x" style="width:16px;height:16px;color:rgb(255,255,255);"></i>
+            </div>
+            <div style="border-radius:24px;background:rgb(90,95,242);display:flex;align-items:center;gap:8px;padding:6px 12px;">
+              <span style="font-size:14px;font-weight:500;line-height:16px;color:rgb(255,255,255);white-space:nowrap;">Schedule client meetings</span>
+              <i data-lucide="x" style="width:16px;height:16px;color:rgb(255,255,255);"></i>
+            </div>
+            <div class="mel-chip-outline" style="border-radius:24px;box-shadow:inset 0 0 0 1px rgb(90,95,242);display:flex;align-items:center;gap:8px;padding:6px 12px;cursor:pointer;">
+              <i data-lucide="sparkles" style="width:16px;height:16px;color:rgb(90,95,242);"></i>
+              <span style="font-size:14px;font-weight:500;line-height:16px;color:rgb(90,95,242);white-space:nowrap;">Home valuation report</span>
+            </div>
+            <div class="mel-chip-outline" style="border-radius:24px;box-shadow:inset 0 0 0 1px rgb(90,95,242);display:flex;align-items:center;gap:8px;padding:6px 12px;cursor:pointer;">
+              <i data-lucide="sparkles" style="width:16px;height:16px;color:rgb(90,95,242);"></i>
+              <span style="font-size:14px;font-weight:500;line-height:16px;color:rgb(90,95,242);white-space:nowrap;">Post Sale: Agent testimonial collection</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Set reminder -->
+        <div style="border-radius:8px;background:rgb(255,255,255);box-shadow:inset 0 0 0 1px rgb(229,231,235);padding:16px;display:flex;flex-direction:column;gap:24px;box-sizing:border-box;">
+          <span style="font-size:14px;font-weight:500;line-height:16px;color:rgb(17,24,39);">Set reminder</span>
+          <div style="display:flex;flex-wrap:wrap;gap:11px;">
+            <div class="mel-chip-outline" style="border-radius:24px;box-shadow:inset 0 0 0 1px rgb(90,95,242);display:flex;align-items:center;gap:8px;padding:6px 12px;cursor:pointer;">
+              <i data-lucide="sparkles" style="width:16px;height:16px;color:rgb(90,95,242);"></i>
+              <span style="font-size:14px;font-weight:500;line-height:16px;color:rgb(90,95,242);white-space:nowrap;">Wish anniversary</span>
+            </div>
+            <div style="border-radius:24px;background:rgb(90,95,242);display:flex;align-items:center;gap:8px;padding:6px 12px;">
+              <span style="font-size:14px;font-weight:500;line-height:16px;color:rgb(255,255,255);white-space:nowrap;">Birthday</span>
+              <i data-lucide="x" style="width:16px;height:16px;color:rgb(255,255,255);"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tags -->
+        <div style="border-radius:8px;background:rgb(255,255,255);box-shadow:inset 0 0 0 1px rgb(229,231,235);padding:16px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box;">
+          <span style="font-size:14px;font-weight:500;line-height:16px;color:rgb(17,24,39);">Tags *</span>
+          <div style="border-radius:8px;background:rgb(243,244,246);display:flex;align-items:center;gap:8px;padding:8px;box-sizing:border-box;">
+            <i data-lucide="search" style="width:18px;height:18px;color:rgb(31,41,55);flex-shrink:0;"></i>
+            <span style="font-size:15px;color:rgb(31,41,55);flex-grow:1;">Search tags</span>
+          </div>
+        </div>
+
+        <!-- AI Prospecting Instructions -->
+        <div style="border-radius:8px;background:rgb(255,255,255);box-shadow:inset 0 0 0 1px rgb(229,231,235);padding:16px;display:flex;flex-direction:column;gap:8px;box-sizing:border-box;">
+          <span style="font-size:14px;font-weight:500;line-height:16px;color:rgb(17,24,39);">AI Prospecting Instructions</span>
+          <span style="font-size:14px;font-weight:400;line-height:16px;color:rgb(17,24,39);">Custom instructions help MEL understand your pscript trainings, communication style, and workflows</span>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+            <sc-for list="{{ chips }}" as="chip" hint-placeholder-count="4">
+              <div class="mel-chipwrap" style="position:relative;display:inline-block;">
+                <div class="mel-ai-chip" style="{{ chip.style }}" onClick="{{ chip.onClick }}">
+                  <span style="{{ chip.iconStyle }}">✦</span>
+                  <span>{{ chip.goal }}</span>
+                </div>
+                <div class="mel-tip" style="display:none;position:absolute;top:34px;left:0;z-index:5;width:280px;background:rgb(31,41,55);color:rgb(244,244,245);border-radius:6px;padding:8px 12px;font-size:12px;line-height:1.5;pointer-events:none;box-shadow:0px 4px 12px 0px rgba(17,19,34,0.16);">
+                  <sc-for list="{{ chip.segments }}" as="seg" hint-placeholder-count="3">
+                    <sc-if value="{{ seg.isTok }}"><span style="background:rgba(255,255,255,0.16);border-radius:3px;padding:0 3px;">{{ seg.text }}</span></sc-if>
+                    <sc-if value="{{ seg.isText }}">{{ seg.text }}</sc-if>
+                  </sc-for>
+                  <span style="display:block;margin-top:4px;font-size:11px;color:rgb(161,161,170);">{{ chip.metaText }}</span>
+                </div>
+              </div>
+            </sc-for>
+            <div class="mel-chipwrap" style="position:relative;display:inline-block;">
+              <div class="mel-ai-chip" style="{{ browseStyle }}" onClick="{{ handleToggleBrowse }}">
+                <span style="{{ browseIconStyle }}">✦</span>
+                <span>All templates ({{ libraryCount }})</span>
+              </div>
+            </div>
+          </div>
+
+          <sc-if value="{{ panelOpen }}">
+            <div style="border:1px solid rgb(229,231,235);border-radius:6px;background:rgb(255,255,255);margin-top:4px;box-shadow:0px 4px 12px 0px rgba(17,19,34,0.08);box-sizing:border-box;">
+              <div style="display:flex;align-items:center;gap:8px;padding:8px;border-bottom:1px solid rgb(238,238,242);box-sizing:border-box;">
+                <input value="{{ search }}" onInput="{{ handleSearchInput }}" placeholder="Search templates…" style="flex-grow:1;height:28px;border:1px solid rgb(229,231,235);border-radius:4px;padding:0 8px;font-size:12px;outline:none;box-sizing:border-box;">
+                <span onClick="{{ handleToggleBrowse }}" style="color:rgb(113,113,122);cursor:pointer;font-size:13px;padding:0 4px;">✕</span>
+              </div>
+              <div style="max-height:264px;overflow:auto;padding:4px 0;">
+                <sc-for list="{{ panelGroups }}" as="grp" hint-placeholder-count="4">
+                  <div style="font-size:11px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:rgb(161,161,170);padding:8px 12px 2px;">{{ grp.cat }}</div>
+                  <sc-for list="{{ grp.items }}" as="item" hint-placeholder-count="2">
+                    <div onClick="{{ item.onClick }}" style="{{ item.rowStyle }}">
+                      <span style="display:block;font-size:12px;font-weight:500;color:rgb(17,24,39);">✦ {{ item.title }}{{ item.addedSuffix }}</span>
+                      <span style="display:block;font-size:11px;color:rgb(113,113,122);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ item.text }}</span>
+                    </div>
+                  </sc-for>
+                </sc-for>
+                <sc-if value="{{ noResults }}">
+                  <div style="font-size:12px;color:rgb(161,161,170);padding:12px;">No templates match "{{ search }}"</div>
+                </sc-if>
+              </div>
+            </div>
+          </sc-if>
+
+          <div style="position:relative;margin-top:4px;">
+            <div class="mel-editor" contentEditable="true" ref="{{ editorRef }}" onInput="{{ handleEditorInput }}" onClick="{{ handleEditorClick }}" style="border-radius: 8px; background: rgb(255,255,255); box-shadow: {{ editorBoxShadow }}; min-height: 96px; padding: 12px; font-size: 13px; line-height: 1.5; color: rgb(17,24,39); outline: none; box-sizing: border-box; height: 200px"></div>
+            <sc-if value="{{ isEmpty }}"><span style="position:absolute;left:12px;top:12px;font-size:13px;color:rgb(156,163,175);pointer-events:none;">Pick one or more starting points above, or type your instruction here</span></sc-if>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:2px;min-height:16px;">
+            <span style="font-size:11px;color:rgb(113,113,122);">
+              <sc-if value="{{ modeBlanks }}"><b style="color:rgb(90,95,242);font-weight:600;">{{ blanksCount }}  missing fields left</b> — click to edit, Enter keeps the suggestion</sc-if>
+              <sc-if value="{{ modePlain }}">Fully editable — this is plain text now</sc-if>
+            </span>
+            <span style="font-size:11px;color:{{ countColor }};font-weight:{{ countWeight }};font-variant-numeric:tabular-nums;">{{ countText }}</span>
+          </div>
+
+          <sc-if value="{{ showUnfilled }}">
+            <div style="display:flex;align-items:center;gap:8px;border-radius:6px;padding:8px 12px;font-size:12px;background:rgb(255,251,235);border:1px solid rgb(253,230,138);color:rgb(180,83,9);">
+              <span style="flex-grow:1;">{{ unfilledMsg }}</span>
+              <button onClick="{{ handleFillIt }}" style="height:24px;padding:0 8px;border-radius:4px;border:none;background:rgb(90,95,242);color:rgb(255,255,255);font-size:11px;font-weight:500;cursor:pointer;flex-shrink:0;">Fill it</button>
+              <button onClick="{{ handleSaveAnyway }}" style="height:24px;padding:0 8px;border-radius:4px;border:none;background:transparent;color:rgb(107,114,128);font-size:11px;font-weight:500;cursor:pointer;flex-shrink:0;">Save anyway</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{ showOver }}">
+            <div style="border-radius:6px;padding:8px 12px;font-size:12px;background:rgb(254,242,242);border:1px solid rgb(254,202,202);color:rgb(220,38,38);">{{ overMsg }}</div>
+          </sc-if>
+          <sc-if value="{{ showSaved }}">
+            <div style="border-radius:6px;padding:8px 12px;font-size:12px;background:rgb(240,253,244);border:1px solid rgb(187,247,208);color:rgb(22,163,74);">Saved. MEL will use these instructions for this campaign.</div>
+          </sc-if>
+        </div>
+
+        <!-- Script Training -->
+        <div style="border-radius:8px;background:rgb(255,255,255);box-shadow:inset 0 0 0 1px rgb(229,231,235);padding:16px;display:flex;flex-direction:column;gap:16px;box-sizing:border-box;">
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <span style="font-size:14px;font-weight:500;line-height:16px;color:rgb(17,24,39);">Script Training</span>
+            <span style="font-size:14px;font-weight:400;line-height:16px;color:rgb(17,24,39);">Attach script training material to guide Mel's prospecting behavior</span>
+          </div>
+          <div style="width: 100%; border-radius: 8px; background: rgb(255,255,255); outline: 1.5px dashed rgb(229,231,235); outline-offset: -1.5px; display: flex; flex-direction: column; gap: 32px; padding: 20px; box-sizing: border-box; align-items: center">
+            <div style="display:flex;flex-direction:column;gap:20px;align-items:center;">
+              <i data-lucide="cloud-upload" style="width:44px;height:44px;color:rgb(31,41,55);"></i>
+              <div style="display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;">
+                <span style="font-size:16px;font-weight:600;line-height:18px;color:rgb(90,95,242);">Drag and drop a file to upload</span>
+                <span style="font-size:14px;color:rgb(107,114,128);">Supported formats: PDF, DOC, DOCX, TXT (Max 10MB)</span>
+              </div>
+            </div>
+            <span style="font-size:14px;font-weight:600;color:rgb(0,0,0);">OR</span>
+            <button style="border-radius:8px;background:rgb(90,95,242);box-shadow:inset 0 0 0 1px rgb(90,95,242),0px 1px 2px 0px rgba(16,24,40,0.04);display:flex;align-items:center;gap:6px;padding:10px 16px;border:none;cursor:pointer;">
+              <i data-lucide="upload" style="width:18px;height:18px;color:rgb(255,255,255);"></i>
+              <span style="font-size:14px;font-weight:500;color:rgb(255,255,255);white-space:nowrap;">Browse Files</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Footer actions -->
+        <div style="background:rgb(249,250,251);border:1px solid rgb(229,231,235);border-radius:8px;padding:12px 20px;display:flex;justify-content:flex-end;box-sizing:border-box;">
+          <div style="display:flex;gap:12px;">
+            <button class="mel-btn-tertiary" style="border-radius:8px;background:rgb(255,255,255);box-shadow:inset 0 0 0 1px rgb(229,231,235),0px 1px 2px 0px rgba(16,24,40,0.04);padding:10px 16px;border:none;cursor:pointer;">
+              <span style="font-size:14px;font-weight:500;color:rgb(55,65,81);">Cancel</span>
+            </button>
+            <button class="mel-btn-primary" onClick="{{ handleSave }}" style="border-radius:8px;background:rgb(90,95,242);box-shadow:inset 0 0 0 1px rgb(90,95,242),0px 1px 2px 0px rgba(16,24,40,0.04);padding:10px 16px;border:none;cursor:pointer;">
+              <span style="font-size:14px;font-weight:500;color:rgb(255,255,255);">Save</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    activeGoals: {},
+    count: 0,
+    isEmpty: true,
+    tokenCount: 0,
+    banner: null,
+    unfilledMsg: '',
+    overMsg: '',
+    panelOpen: false,
+    search: '',
+  };
+
+  editorRef = React.createRef();
+
+  LIMIT = 2000;
+  WARN_AT = 1800;
+
+  LIBRARY = [
+    { cat: "Communication style", title: "Communication style", featured: true, text: "Match my voice in every text and call: [warm, casual, straight to the point]. Keep texts under [3 sentences], use first names, and write like a neighbor who knows the market — never like a corporate brokerage. No jargon, no 'just checking in', no exclamation spam. If a client writes long, thoughtful messages, slow down and match their depth." },
+    { cat: "My script", title: "My script", featured: true, text: "My opener, always: [Hi, it's Vanessa with Radius — we spoke about your home search in Murrieta]. Reference the last real touchpoint — [their valuation report or the listing they saved] — before asking anything new. One clear ask per conversation, and always end with a concrete next step: [a 15-minute call this week]. If they hesitate, offer to just send info instead — no pressure close." },
+    { cat: "Follow-up workflow", title: "Follow-up workflow", featured: true, text: "New lead: call within [5 minutes] if possible, text if no answer, email last. Then follow up every [3 days] for two weeks, alternating call and text, each time with something new — a listing, a price change, a market note — never a bare 'any update?'. After [4] unanswered attempts, drop to a monthly check-in and flag me with a summary of every touch." },
+    { cat: "Boundaries & handoff", title: "Boundaries & handoff", featured: true, text: "Hard lines: never quote [commission, pricing strategy, or contract terms] — say 'Vanessa will call you today about that' and flag me immediately. Hand off the moment a client is ready to tour, wants to write an offer, or sounds frustrated. Never guess property details you're not sure of, and if anyone asks to stop being contacted, mark do-not-contact and tell me the same day." },
+    { cat: "Communication style", title: "Luxury tone", text: "For my luxury clients: polished, unhurried, discreet. Longer-form messages are fine, no emojis, no urgency tactics. Lead with [private or off-market opportunities] and respect that they may take days to reply — never chase." },
+    { cat: "Communication style", title: "Bilingual clients", text: "If a client opens in [Spanish], continue the whole relationship in that language, including listings notes. Keep translations natural, not literal, and confirm key numbers in both languages." },
+    { cat: "My script", title: "Seller opener", text: "For homeowner leads, open with: [Hi, it's Vanessa with Radius — I just sent your updated home value for {street}]. Anchor on what changed in their neighborhood in the last [90 days], then ask if selling has crossed their mind this year." },
+    { cat: "My script", title: "Referral intro", text: "For referrals, name the connector first: [You were referred by {referrer}] — then one line on how I helped them. Warm tone, zero pitch on the first touch; goal is only to open the conversation and get a preferred contact method." },
+    { cat: "Follow-up workflow", title: "Open house follow-up", text: "Everyone who signed in at an open house gets a text [that evening] thanking them, with one specific detail about the home. Interested visitors get a call [next morning] offering a private showing; everyone else joins the [weekly] new-listings list." },
+    { cat: "Follow-up workflow", title: "Cold lead revival", text: "For leads quiet over [90 days]: one re-engagement text referencing where they left off, one market update a week later, then one final 'should I close your file?' message. Any reply — flag me. No reply after all three — archive, don't keep pinging." },
+    { cat: "Boundaries & handoff", title: "Compliance strict", text: "Never discuss neighborhood demographics, schools quality, or crime — share only official data links. No financing, legal, or tax advice ever; route those to [my lender partner / their attorney] and flag me on every instance." },
+    { cat: "Boundaries & handoff", title: "After-hours rules", text: "Contact clients only between [9am and 7pm] their time, never on [Sundays]. If a client messages after hours, reply first thing the next window — don't auto-respond at midnight. Urgent-sounding messages after hours: flag me immediately." },
+  ];
+
+  TEMPLATES = this.LIBRARY.filter(t => t.featured);
+
+  componentDidMount() {
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  componentDidUpdate() {
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  splitSegments(text) {
+    return text.split(/(\[[^\]]+\])/g).filter(s => s.length > 0).map(p => {
+      const isTok = p.startsWith('[') && p.endsWith(']');
+      return { isTok, isText: !isTok, text: p };
+    });
+  }
+
+  getLen() {
+    const root = this.editorRef.current;
+    if (!root) return 0;
+    let len = 0;
+    const walk = (n) => {
+      if (n.nodeType === 3) { len += n.textContent.length; return; }
+      if (n.nodeType === 1) {
+        if (n.classList && n.classList.contains('mel-tok-editing')) {
+          const inp = n.querySelector('input');
+          len += (inp && inp.value.length) || 0;
+          return;
+        }
+        n.childNodes.forEach(walk);
+      }
+    };
+    root.childNodes.forEach(walk);
+    return len;
+  }
+
+  refresh = () => {
+    const root = this.editorRef.current;
+    const isEmpty = !root || root.textContent.trim().length === 0;
+    if (isEmpty) {
+      this.setState({ activeGoals: {}, count: 0, isEmpty: true, tokenCount: 0 });
+      return;
+    }
+    const len = this.getLen();
+    const tokenCount = root.querySelectorAll('.mel-tok').length;
+    this.setState({ count: len, isEmpty: false, tokenCount });
+  };
+
+  hideBanners = () => this.setState({ banner: null });
+
+  pickTemplate = (t) => {
+    this.hideBanners();
+    if (this.state.activeGoals[t.title]) return;
+    const root = this.editorRef.current;
+    if (!root) return;
+    const bracketed = t.text.replace(/\[([^\]]+)\]/g, (m, inner) =>
+      '<span class="mel-tok" contenteditable="false" style="background:rgb(238,242,255);border:1px solid rgb(199,210,254);border-radius:4px;padding:0 4px;color:rgb(90,95,242);font-weight:500;cursor:pointer;">[' + inner + ']</span>'
+    );
+    const hasText = root.textContent.trim().length > 0;
+    root.innerHTML += (hasText ? ' ' : '') + bracketed;
+    this.setState(s => ({ activeGoals: { ...s.activeGoals, [t.title]: true } }));
+    this.refresh();
+  };
+
+  handleToggleBrowse = () => {
+    this.setState(s => ({ panelOpen: !s.panelOpen, search: s.panelOpen ? s.search : '' }));
+  };
+
+  handleSearchInput = (e) => {
+    this.setState({ search: e.target.value });
+  };
+
+  handleEditorInput = () => this.refresh();
+
+  handleEditorClick = (e) => {
+    const tok = e.target.closest && e.target.closest('.mel-tok');
+    if (tok && !tok.classList.contains('mel-tok-editing')) this.openToken(tok);
+  };
+
+  openToken = (tok) => {
+    const label = tok.textContent.replace(/^\[|\]$/g, '');
+    tok.classList.add('mel-tok-editing');
+    tok.style.background = 'rgb(255,255,255)';
+    tok.style.border = '1px solid rgb(90,95,242)';
+    tok.innerHTML = '<input style="border:none;outline:none;font:inherit;color:rgb(17,24,39);min-width:60px;" placeholder="' + label + '">';
+    const inp = tok.querySelector('input');
+    inp.focus();
+    inp.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Enter') { ev.preventDefault(); this.commitToken(tok, label, false); }
+      if (ev.key === 'Tab') { ev.preventDefault(); this.commitToken(tok, label, true); }
+      if (ev.key === 'Escape') { this.cancelToken(tok, label); }
+    });
+    inp.addEventListener('blur', () => { if (tok.classList.contains('mel-tok-editing')) this.commitToken(tok, label, false); });
+    inp.addEventListener('input', () => this.refresh());
+  };
+
+  commitToken = (tok, label, jumpNext) => {
+    const inp = tok.querySelector('input');
+    const val = (inp && inp.value.trim()) || label;
+    tok.replaceWith(document.createTextNode(val));
+    this.refresh();
+    if (jumpNext) this.focusNextToken();
+  };
+
+  cancelToken = (tok, label) => {
+    tok.classList.remove('mel-tok-editing');
+    tok.style.background = 'rgb(238,242,255)';
+    tok.style.border = '1px solid rgb(199,210,254)';
+    tok.textContent = '[' + label + ']';
+    this.refresh();
+  };
+
+  focusNextToken = () => {
+    const root = this.editorRef.current;
+    const next = root && root.querySelector('.mel-tok:not(.mel-tok-editing)');
+    if (next) this.openToken(next);
+  };
+
+  handleSave = () => {
+    this.hideBanners();
+    const len = this.getLen();
+    if (len > this.LIMIT) {
+      this.setState({ banner: 'over', overMsg: 'Instructions are over the ' + this.LIMIT + '-character limit. Trim ' + (len - this.LIMIT) + ' characters to save.' });
+      return;
+    }
+    const root = this.editorRef.current;
+    const toks = root ? root.querySelectorAll('.mel-tok') : [];
+    if (toks.length > 0) {
+      const first = toks[0].textContent;
+      this.setState({ banner: 'unfilled', unfilledMsg: toks.length + (toks.length > 1 ? " blanks aren't" : " blank isn't") + ' filled. MEL will read ' + first + ' literally.' });
+      return;
+    }
+    this.setState({ banner: 'saved' });
+  };
+
+  handleFillIt = () => {
+    this.setState({ banner: null });
+    const root = this.editorRef.current;
+    const t = root && root.querySelector('.mel-tok');
+    if (t) this.openToken(t);
+  };
+
+  handleSaveAnyway = () => {
+    this.setState({ banner: 'saved' });
+  };
+
+  renderVals() {
+    const { activeGoals, count, isEmpty, tokenCount, banner, unfilledMsg, overMsg, panelOpen, search } = this.state;
+    const countColor = count > this.LIMIT ? 'rgb(220,38,38)' : (count >= this.WARN_AT ? 'rgb(180,83,9)' : 'rgb(107,114,128)');
+    const countWeight = (count > this.LIMIT || count >= this.WARN_AT) ? 600 : 400;
+    const gradBorder = 'linear-gradient(100deg,#7B7FF5 16%,#5A5FF2 45%,#F08068 76%,#F0A468 100%) border-box';
+    const chips = this.TEMPLATES.map(t => {
+      const active = !!activeGoals[t.title];
+      return {
+        goal: t.title,
+        style: 'display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;font-size:12px;cursor:pointer;white-space:nowrap;user-select:none;box-sizing:border-box;border:1px solid transparent;' +
+          (active
+            ? 'background:linear-gradient(rgb(238,242,255),rgb(238,242,255)) padding-box,' + gradBorder + ';color:rgb(90,95,242);font-weight:500;box-shadow:0 0 10px rgba(90,95,242,0.3);'
+            : 'background:linear-gradient(rgb(255,255,255),rgb(255,255,255)) padding-box,' + gradBorder + ';color:rgb(17,24,39);box-shadow:0 0 8px rgba(90,95,242,0.16);'),
+        iconStyle: 'font-size:11px;flex-shrink:0;line-height:1;background-image:linear-gradient(100deg,#7B7FF5 16%,#5A5FF2 45%,#F08068 76%,#F0A468 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;color:transparent;',
+        onClick: () => this.pickTemplate(t),
+        segments: this.splitSegments(t.text),
+        metaText: (t.text.match(/\[[^\]]+\]/g) || []).length + ' blanks · adds ~' + t.text.length + ' chars',
+      };
+    });
+
+    const ql = search.trim().toLowerCase();
+    const cats = [...new Set(this.LIBRARY.map(t => t.cat))];
+    const panelGroups = cats.map(cat => {
+      const items = this.LIBRARY.filter(t => t.cat === cat && (!ql || t.title.toLowerCase().includes(ql) || t.text.toLowerCase().includes(ql)));
+      return {
+        cat,
+        items: items.map(t => {
+          const added = !!activeGoals[t.title];
+          return {
+            title: t.title,
+            text: t.text,
+            addedSuffix: added ? ' — added' : '',
+            rowStyle: 'padding:5px 12px;box-sizing:border-box;cursor:' + (added ? 'default' : 'pointer') + ';opacity:' + (added ? '0.5' : '1') + ';',
+            onClick: added ? (() => {}) : (() => this.pickTemplate(t)),
+          };
+        }),
+      };
+    }).filter(g => g.items.length > 0);
+    const noResults = panelGroups.length === 0;
+
+    return {
+      chips,
+      editorRef: this.editorRef,
+      handleEditorInput: this.handleEditorInput,
+      handleEditorClick: this.handleEditorClick,
+      isEmpty,
+      editorBoxShadow: 'inset 0 0 0 1px ' + (count > this.LIMIT ? 'rgb(220,38,38)' : 'rgb(229,231,235)'),
+      countText: count + '/' + this.LIMIT,
+      countColor,
+      countWeight,
+      blanksCount: tokenCount,
+      blanksSuffix: tokenCount === 1 ? '' : 's',
+      modeBlanks: tokenCount > 0,
+      modePlain: tokenCount === 0 && !isEmpty,
+      showUnfilled: banner === 'unfilled',
+      showOver: banner === 'over',
+      showSaved: banner === 'saved',
+      unfilledMsg,
+      overMsg,
+      handleFillIt: this.handleFillIt,
+      handleSaveAnyway: this.handleSaveAnyway,
+      handleSave: this.handleSave,
+      browseStyle: 'display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;font-size:12px;cursor:pointer;white-space:nowrap;user-select:none;box-sizing:border-box;border:1px solid transparent;color:rgb(113,113,122);' +
+        'background:linear-gradient(rgb(255,255,255),rgb(255,255,255)) padding-box,' + gradBorder + ';box-shadow:0 0 8px rgba(90,95,242,0.16);',
+      browseIconStyle: 'font-size:11px;flex-shrink:0;line-height:1;background-image:linear-gradient(100deg,#7B7FF5 16%,#5A5FF2 45%,#F08068 76%,#F0A468 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;color:transparent;',
+      handleToggleBrowse: this.handleToggleBrowse,
+      handleSearchInput: this.handleSearchInput,
+      libraryCount: this.LIBRARY.length,
+      panelOpen,
+      search,
+      panelGroups,
+      noResults,
+    };
+  }
+}
+</script>
+</body>
+</html>
